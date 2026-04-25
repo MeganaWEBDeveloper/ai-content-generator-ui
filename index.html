@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaMind — AI Content Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background blobs -->
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="wrapper">
+
+    <!-- Header -->
+    <header class="site-header">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">NovaMind</span>
+        <span class="logo-badge">AI</span>
+      </div>
+      <nav class="nav-pills">
+        <a href="#" class="nav-pill active">Generator</a>
+        <a href="#" class="nav-pill">Templates</a>
+        <a href="#" class="nav-pill">History</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-tag">
+        <span class="pulse-dot"></span>
+        Powered by Advanced AI
+      </div>
+      <h1 class="hero-title">
+        Generate <span class="gradient-text">stunning content</span><br />in seconds
+      </h1>
+      <p class="hero-sub">Type a topic, hit Generate, and watch AI craft high-quality text instantly.</p>
+    </section>
+
+    <!-- Main Card -->
+    <main class="card">
+
+      <!-- Content Type Tabs -->
+      <div class="type-tabs">
+        <button class="type-tab active" data-type="blog">Blog Post</button>
+        <button class="type-tab" data-type="social">Social Media</button>
+        <button class="type-tab" data-type="email">Email</button>
+        <button class="type-tab" data-type="tagline">Tagline</button>
+      </div>
+
+      <!-- Input Row -->
+      <div class="input-row">
+        <div class="input-wrap">
+          <span class="input-icon">✦</span>
+          <input
+            type="text"
+            id="topicInput"
+            class="topic-input"
+            placeholder="Enter your topic (e.g. sustainable fashion, productivity hacks…)"
+            autocomplete="off"
+          />
+          <button class="clear-btn" id="clearBtn" title="Clear">✕</button>
+        </div>
+        <button class="generate-btn" id="generateBtn">
+          <span class="btn-text">Generate</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </div>
+
+      <!-- Tone Selector -->
+      <div class="options-row">
+        <span class="options-label">Tone:</span>
+        <div class="tone-group">
+          <button class="tone-btn active" data-tone="professional">Professional</button>
+          <button class="tone-btn" data-tone="casual">Casual</button>
+          <button class="tone-btn" data-tone="persuasive">Persuasive</button>
+          <button class="tone-btn" data-tone="witty">Witty</button>
+        </div>
+      </div>
+
+      <!-- Output Area -->
+      <div class="output-area" id="outputArea">
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">✦</div>
+          <p>Your generated content will appear here</p>
+          <span>Enter a topic above and click Generate</span>
+        </div>
+
+        <!-- Loader -->
+        <div class="loader" id="loader" hidden>
+          <div class="loader-ring">
+            <div class="ring-segment"></div>
+            <div class="ring-segment"></div>
+            <div class="ring-segment"></div>
+          </div>
+          <div class="loader-dots">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+          <p class="loader-text" id="loaderText">Analyzing topic…</p>
+        </div>
+
+        <!-- Result -->
+        <div class="result-block" id="resultBlock" hidden>
+          <div class="result-header">
+            <div class="result-meta">
+              <span class="result-type-badge" id="resultTypeBadge">Blog Post</span>
+              <span class="result-word-count" id="wordCount">0 words</span>
+            </div>
+            <div class="result-actions">
+              <button class="action-btn" id="regenerateBtn" title="Regenerate">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                Regenerate
+              </button>
+              <button class="action-btn copy-btn" id="copyBtn" title="Copy to clipboard">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                Copy
+              </button>
+            </div>
+          </div>
+          <div class="result-text" id="resultText"></div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-num">50K+</span>
+        <span class="stat-label">Pieces Generated</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Content Types</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Writing Tones</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Free to Use</span>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <span>© 2025 NovaMind · Built with AI</span>
+      <div class="footer-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
