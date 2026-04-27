@@ -3,6 +3,7 @@
 A clean, modern frontend tool that generates written content using JavaScript.  
 No frameworks. No installs. Just open the file and use it.
 
+The live link of the app : https://novamindaicontentgenerator.netlify.app/#
 ---
 
 ## What It Does
